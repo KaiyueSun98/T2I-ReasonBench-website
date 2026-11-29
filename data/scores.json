@@ -1,0 +1,1152 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-11-30",
+  "scale": [
+    0,
+    100
+  ],
+  "categories": [
+    {
+      "id": "idiom",
+      "label": "Idiom Interpretation",
+      "prompts": 200,
+      "metrics": [
+        {
+          "id": "reasoning",
+          "short": "R",
+          "label": "Reasoning",
+          "weight": 0.9
+        },
+        {
+          "id": "quality",
+          "short": "Q",
+          "label": "Image quality",
+          "weight": 0.1
+        }
+      ]
+    },
+    {
+      "id": "textual",
+      "label": "Textual Image Design",
+      "prompts": 200,
+      "metrics": [
+        {
+          "id": "reasoning",
+          "short": "R",
+          "label": "Reasoning",
+          "weight": 0.7
+        },
+        {
+          "id": "text",
+          "short": "T",
+          "label": "Text rendering",
+          "weight": 0.2
+        },
+        {
+          "id": "quality",
+          "short": "Q",
+          "label": "Image quality",
+          "weight": 0.1
+        }
+      ]
+    },
+    {
+      "id": "entity",
+      "label": "Entity Reasoning",
+      "prompts": 200,
+      "metrics": [
+        {
+          "id": "reasoning",
+          "short": "R",
+          "label": "Reasoning",
+          "weight": 0.7
+        },
+        {
+          "id": "details",
+          "short": "D",
+          "label": "Other details",
+          "weight": 0.2
+        },
+        {
+          "id": "quality",
+          "short": "Q",
+          "label": "Image quality",
+          "weight": 0.1
+        }
+      ]
+    },
+    {
+      "id": "scientific",
+      "label": "Scientific Reasoning",
+      "prompts": 300,
+      "metrics": [
+        {
+          "id": "reasoning",
+          "short": "R",
+          "label": "Reasoning",
+          "weight": 0.7
+        },
+        {
+          "id": "details",
+          "short": "D",
+          "label": "Other details",
+          "weight": 0.2
+        },
+        {
+          "id": "quality",
+          "short": "Q",
+          "label": "Image quality",
+          "weight": 0.1
+        }
+      ]
+    }
+  ],
+  "evaluators": [
+    {
+      "id": "gemini-2.5-pro",
+      "label": "Gemini 2.5 Pro",
+      "models": [
+        {
+          "id": "sd30_medium",
+          "name": "SD-3-Medium",
+          "group": "diffusion",
+          "original": {
+            "idiom": {
+              "reasoning": 37.71666666666667,
+              "quality": 77.91666666666667,
+              "total": 41.73666666666667,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 72.50714285714285,
+              "text": 48.6875,
+              "quality": 87.91666666666667,
+              "total": 69.28416666666666,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 30.708333333333332,
+              "details": 64.75,
+              "quality": 86.375,
+              "total": 43.08333333333333,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 44.083333333333336,
+              "details": 71.5611111111111,
+              "quality": 86.44444444444443,
+              "total": 53.815000000000005,
+              "samples": 300
+            },
+            "overall": 51.97979166666667
+          },
+          "pipeline": {
+            "idiom": {
+              "reasoning": 75.46666666666667,
+              "quality": 87.58333333333333,
+              "total": 76.67833333333334,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 79.71309523809524,
+              "text": 54.93749999999999,
+              "quality": 92.60416666666667,
+              "total": 76.04708333333333,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 71.79166666666667,
+              "details": 81.95833333333333,
+              "quality": 83.95833333333333,
+              "total": 75.04166666666667,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 62.416666666666664,
+              "details": 77.93333333333334,
+              "quality": 94.16666666666667,
+              "total": 68.695,
+              "samples": 300
+            },
+            "overall": 74.11552083333333
+          }
+        },
+        {
+          "id": "sd35_medium",
+          "name": "SD-3.5-Medium",
+          "group": "diffusion",
+          "original": {
+            "idiom": {
+              "reasoning": 35.11666666666667,
+              "quality": 80.0,
+              "total": 39.605000000000004,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 71.41190476190476,
+              "text": 45.6875,
+              "quality": 92.375,
+              "total": 68.36333333333333,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 35.583333333333336,
+              "details": 68.33333333333333,
+              "quality": 90.08333333333333,
+              "total": 47.583333333333336,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 44.65833333333333,
+              "details": 70.46111111111111,
+              "quality": 87.8888888888889,
+              "total": 54.14194444444445,
+              "samples": 300
+            },
+            "overall": 52.42340277777778
+          },
+          "pipeline": {
+            "idiom": {
+              "reasoning": 74.81666666666666,
+              "quality": 91.08333333333333,
+              "total": 76.44333333333333,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 78.74642857142857,
+              "text": 55.43749999999999,
+              "quality": 93.91666666666667,
+              "total": 75.60166666666666,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 72.54166666666667,
+              "details": 82.58333333333333,
+              "quality": 90.875,
+              "total": 76.38333333333334,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 62.391666666666666,
+              "details": 77.35555555555555,
+              "quality": 95.1111111111111,
+              "total": 68.6563888888889,
+              "samples": 300
+            },
+            "overall": 74.27118055555556
+          }
+        },
+        {
+          "id": "sd35_large",
+          "name": "SD-3.5-Large",
+          "group": "diffusion",
+          "original": {
+            "idiom": {
+              "reasoning": 39.266666666666666,
+              "quality": 88.66666666666667,
+              "total": 44.20666666666666,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 74.30178571428571,
+              "text": 39.041666666666664,
+              "quality": 90.0,
+              "total": 68.81958333333333,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 39.208333333333336,
+              "details": 70.16666666666667,
+              "quality": 94.66666666666667,
+              "total": 50.94583333333333,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 49.50833333333334,
+              "details": 75.53888888888889,
+              "quality": 88.33333333333333,
+              "total": 58.59694444444445,
+              "samples": 300
+            },
+            "overall": 55.64225694444445
+          },
+          "pipeline": {
+            "idiom": {
+              "reasoning": 74.78333333333333,
+              "quality": 94.08333333333333,
+              "total": 76.71333333333334,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 80.61785714285715,
+              "text": 49.708333333333336,
+              "quality": 94.1875,
+              "total": 75.79291666666667,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 79.45833333333333,
+              "details": 85.625,
+              "quality": 93.20833333333333,
+              "total": 82.06666666666666,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 67.33333333333333,
+              "details": 79.75,
+              "quality": 95.5,
+              "total": 72.63333333333334,
+              "samples": 300
+            },
+            "overall": 76.8015625
+          }
+        },
+        {
+          "id": "flux1-dev",
+          "name": "FLUX.1-dev",
+          "group": "diffusion",
+          "original": {
+            "idiom": {
+              "reasoning": 45.208333333333336,
+              "quality": 86.58333333333333,
+              "total": 49.34583333333333,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 71.43452380952381,
+              "text": 62.10416666666666,
+              "quality": 96.75,
+              "total": 72.1,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 40.791666666666664,
+              "details": 64.79166666666667,
+              "quality": 90.0,
+              "total": 50.512499999999996,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 46.666666666666664,
+              "details": 74.7611111111111,
+              "quality": 86.83333333333333,
+              "total": 56.30222222222222,
+              "samples": 300
+            },
+            "overall": 57.06513888888888
+          },
+          "pipeline": {
+            "idiom": {
+              "reasoning": 75.99166666666667,
+              "quality": 94.08333333333333,
+              "total": 77.80083333333334,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 80.65654761904761,
+              "text": 70.52083333333333,
+              "quality": 97.0,
+              "total": 80.26374999999999,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 71.41666666666667,
+              "details": 83.79166666666667,
+              "quality": 88.58333333333333,
+              "total": 75.60833333333333,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 69.11666666666666,
+              "details": 80.81111111111112,
+              "quality": 94.83333333333334,
+              "total": 74.0272222222222,
+              "samples": 300
+            },
+            "overall": 76.92503472222222
+          }
+        },
+        {
+          "id": "flux1-schnell",
+          "name": "FLUX.1-schnell",
+          "group": "diffusion",
+          "original": {
+            "idiom": {
+              "reasoning": 43.358333333333334,
+              "quality": 83.75,
+              "total": 47.3975,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 79.46666666666667,
+              "text": 66.08333333333333,
+              "quality": 95.02083333333333,
+              "total": 78.34541666666665,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 39.833333333333336,
+              "details": 67.58333333333333,
+              "quality": 87.25,
+              "total": 50.125,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 52.300000000000004,
+              "details": 78.7388888888889,
+              "quality": 87.33333333333333,
+              "total": 61.09111111111112,
+              "samples": 300
+            },
+            "overall": 59.23975694444444
+          },
+          "pipeline": {
+            "idiom": {
+              "reasoning": 78.70833333333333,
+              "quality": 90.25,
+              "total": 79.8625,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 81.95178571428572,
+              "text": 67.91666666666667,
+              "quality": 95.16666666666667,
+              "total": 80.46625,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 72.91666666666667,
+              "details": 85.16666666666667,
+              "quality": 85.0,
+              "total": 76.575,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 69.81666666666666,
+              "details": 82.34444444444445,
+              "quality": 95.72222222222223,
+              "total": 74.91277777777778,
+              "samples": 300
+            },
+            "overall": 77.95413194444444
+          }
+        },
+        {
+          "id": "playground-v25",
+          "name": "Playground-v2.5",
+          "group": "diffusion",
+          "original": {
+            "idiom": {
+              "reasoning": 46.4,
+              "quality": 90.75,
+              "total": 50.834999999999994,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 52.07797619047619,
+              "text": 27.333333333333332,
+              "quality": 92.83333333333333,
+              "total": 51.20458333333333,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 40.333333333333336,
+              "details": 70.29166666666667,
+              "quality": 87.66666666666667,
+              "total": 51.05833333333334,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 42.475,
+              "details": 63.40555555555556,
+              "quality": 82.61111111111111,
+              "total": 50.67472222222222,
+              "samples": 300
+            },
+            "overall": 50.94315972222222
+          },
+          "pipeline": {
+            "idiom": {
+              "reasoning": 62.53333333333333,
+              "quality": 90.16666666666667,
+              "total": 65.29666666666667,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 53.92678571428572,
+              "text": 31.958333333333332,
+              "quality": 93.625,
+              "total": 53.502916666666664,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 76.29166666666667,
+              "details": 76.66666666666667,
+              "quality": 86.875,
+              "total": 77.425,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 49.13333333333333,
+              "details": 63.31666666666666,
+              "quality": 85.16666666666667,
+              "total": 55.57333333333334,
+              "samples": 300
+            },
+            "overall": 62.94947916666666
+          }
+        },
+        {
+          "id": "hidream",
+          "name": "HiDream-I1-full",
+          "group": "diffusion",
+          "original": {
+            "idiom": {
+              "reasoning": 55.883333333333326,
+              "quality": 87.91666666666667,
+              "total": 59.086666666666666,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 81.89166666666667,
+              "text": 73.64583333333333,
+              "quality": 97.41666666666667,
+              "total": 81.795,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 48.416666666666664,
+              "details": 76.25,
+              "quality": 89.0,
+              "total": 58.04166666666666,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 51.18333333333334,
+              "details": 75.60555555555555,
+              "quality": 89.44444444444444,
+              "total": 59.89388888888889,
+              "samples": 300
+            },
+            "overall": 64.70430555555555
+          },
+          "pipeline": {
+            "idiom": {
+              "reasoning": 74.93333333333334,
+              "quality": 95.58333333333333,
+              "total": 76.99833333333335,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 85.17261904761905,
+              "text": 76.20833333333333,
+              "quality": 97.0,
+              "total": 84.5625,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 77.08333333333333,
+              "details": 84.41666666666667,
+              "quality": 87.95833333333333,
+              "total": 79.63749999999999,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 65.19166666666666,
+              "details": 79.29444444444445,
+              "quality": 95.44444444444444,
+              "total": 71.0375,
+              "samples": 300
+            },
+            "overall": 78.05895833333332
+          }
+        },
+        {
+          "id": "qwen_image",
+          "name": "Qwen-Image",
+          "group": "diffusion",
+          "original": {
+            "idiom": {
+              "reasoning": 59.033333333333324,
+              "quality": 95.33333333333333,
+              "total": 62.66333333333334,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 81.21785714285714,
+              "text": 57.958333333333336,
+              "quality": 91.9375,
+              "total": 77.63791666666665,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 51.83333333333333,
+              "details": 80.95833333333333,
+              "quality": 93.70833333333333,
+              "total": 61.84583333333333,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 61.31270903010033,
+              "details": 84.06354515050167,
+              "quality": 92.64214046822742,
+              "total": 68.9958193979933,
+              "samples": 299
+            },
+            "overall": 67.78572568283165
+          },
+          "pipeline": {
+            "idiom": {
+              "reasoning": 83.41666666666667,
+              "quality": 96.16666666666667,
+              "total": 84.69166666666668,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 86.21428571428571,
+              "text": 64.14583333333333,
+              "quality": 94.91666666666667,
+              "total": 82.67083333333332,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 80.83333333333333,
+              "details": 92.16666666666667,
+              "quality": 92.25,
+              "total": 84.24166666666666,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 77.54180602006689,
+              "details": 87.25752508361204,
+              "quality": 97.04570791527314,
+              "total": 81.43534002229653,
+              "samples": 299
+            },
+            "overall": 83.25987667224081
+          }
+        },
+        {
+          "id": "emu3",
+          "name": "Emu3",
+          "group": "unified",
+          "original": {
+            "idiom": {
+              "reasoning": 34.775,
+              "quality": 79.41666666666667,
+              "total": 39.23916666666667,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 46.05773809523809,
+              "text": 22.895833333333332,
+              "quality": 78.10416666666667,
+              "total": 44.63,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 32.416666666666664,
+              "details": 61.12499999999999,
+              "quality": 77.91666666666667,
+              "total": 42.70833333333333,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 34.63333333333333,
+              "details": 56.51111111111111,
+              "quality": 73.27777777777779,
+              "total": 42.87333333333333,
+              "samples": 300
+            },
+            "overall": 42.36270833333333
+          },
+          "pipeline": {
+            "idiom": {
+              "reasoning": 66.21666666666667,
+              "quality": 81.41666666666667,
+              "total": 67.73666666666666,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 55.148809523809526,
+              "text": 26.916666666666668,
+              "quality": 83.64583333333333,
+              "total": 52.35208333333333,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 65.08333333333333,
+              "details": 73.5,
+              "quality": 73.70833333333333,
+              "total": 67.62916666666666,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 48.023648648648646,
+              "details": 62.01013513513514,
+              "quality": 81.64414414414414,
+              "total": 54.182995495495504,
+              "samples": 296
+            },
+            "overall": 60.47522804054054
+          }
+        },
+        {
+          "id": "show-o-512",
+          "name": "show-o-demo-512",
+          "group": "unified",
+          "original": {
+            "idiom": {
+              "reasoning": 34.516666666666666,
+              "quality": 78.66666666666667,
+              "total": 38.93166666666667,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 46.41130952380952,
+              "text": 26.64583333333333,
+              "quality": 93.33333333333333,
+              "total": 47.15041666666666,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 30.66666666666667,
+              "details": 56.791666666666664,
+              "quality": 81.5,
+              "total": 40.975,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 39.36666666666667,
+              "details": 66.57222222222222,
+              "quality": 83.72222222222221,
+              "total": 49.243333333333325,
+              "samples": 300
+            },
+            "overall": 44.07510416666666
+          },
+          "pipeline": {
+            "idiom": {
+              "reasoning": 74.05833333333334,
+              "quality": 81.25,
+              "total": 74.7775,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 53.145833333333336,
+              "text": 22.270833333333332,
+              "quality": 95.27083333333333,
+              "total": 51.18333333333334,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 66.04166666666667,
+              "details": 77.54166666666667,
+              "quality": 76.29166666666667,
+              "total": 69.36666666666666,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 57.91666666666667,
+              "details": 72.7,
+              "quality": 93.0,
+              "total": 64.38166666666667,
+              "samples": 300
+            },
+            "overall": 64.92729166666666
+          }
+        },
+        {
+          "id": "janus_pro_7B",
+          "name": "Janus-Pro-7B",
+          "group": "unified",
+          "original": {
+            "idiom": {
+              "reasoning": 28.26666666666667,
+              "quality": 72.33333333333333,
+              "total": 32.67333333333333,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 46.713095238095235,
+              "text": 25.708333333333332,
+              "quality": 79.1875,
+              "total": 45.75958333333333,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 30.833333333333336,
+              "details": 61.0,
+              "quality": 75.29166666666667,
+              "total": 41.3125,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 37.358333333333334,
+              "details": 57.47777777777778,
+              "quality": 67.27777777777779,
+              "total": 44.37416666666667,
+              "samples": 300
+            },
+            "overall": 41.029895833333335
+          },
+          "pipeline": {
+            "idiom": {
+              "reasoning": 72.35833333333333,
+              "quality": 75.0,
+              "total": 72.62250000000002,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 62.698809523809516,
+              "text": 23.416666666666664,
+              "quality": 88.4375,
+              "total": 57.41624999999999,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 68.04166666666667,
+              "details": 80.83333333333333,
+              "quality": 72.45833333333333,
+              "total": 71.04166666666666,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 59.96666666666667,
+              "details": 72.21111111111111,
+              "quality": 84.88888888888889,
+              "total": 64.90777777777778,
+              "samples": 300
+            },
+            "overall": 66.49704861111111
+          }
+        },
+        {
+          "id": "GoT",
+          "name": "GoT",
+          "group": "unified",
+          "original": {
+            "idiom": {
+              "reasoning": 28.575,
+              "quality": 79.41666666666667,
+              "total": 33.65916666666667,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 43.898482469911045,
+              "text": 45.306776556776555,
+              "quality": 91.14010989010988,
+              "total": 48.90430402930403,
+              "samples": 182
+            },
+            "entity": {
+              "reasoning": 29.041666666666664,
+              "details": 46.75,
+              "quality": 78.83333333333333,
+              "total": 37.5625,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 34.34166666666667,
+              "details": 54.15555555555556,
+              "quality": 79.77777777777779,
+              "total": 42.84805555555556,
+              "samples": 300
+            },
+            "overall": 40.743506562881564
+          },
+          "pipeline": {
+            "idiom": {
+              "reasoning": 59.766666666666666,
+              "quality": 85.41666666666667,
+              "total": 62.33166666666668,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 48.604665216340344,
+              "text": 46.55245346869712,
+              "quality": 93.65482233502537,
+              "total": 52.69923857868021,
+              "samples": 197
+            },
+            "entity": {
+              "reasoning": 48.416666666666664,
+              "details": 66.66666666666667,
+              "quality": 79.83333333333333,
+              "total": 55.208333333333336,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 39.45,
+              "details": 57.62222222222223,
+              "quality": 84.55555555555556,
+              "total": 47.595000000000006,
+              "samples": 300
+            },
+            "overall": 54.45855964467005
+          }
+        },
+        {
+          "id": "bagel",
+          "name": "Bagel",
+          "group": "unified",
+          "original": {
+            "idiom": {
+              "reasoning": 46.3,
+              "quality": 89.16666666666667,
+              "total": 50.586666666666666,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 54.66309523809524,
+              "text": 45.58333333333333,
+              "quality": 94.25,
+              "total": 56.80583333333333,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 49.416666666666664,
+              "details": 66.04166666666667,
+              "quality": 86.625,
+              "total": 56.46249999999999,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 58.88333333333333,
+              "details": 80.00555555555556,
+              "quality": 92.77777777777777,
+              "total": 66.49722222222222,
+              "samples": 300
+            },
+            "overall": 57.588055555555556
+          },
+          "pipeline": {
+            "idiom": {
+              "reasoning": 76.53333333333333,
+              "quality": 90.58333333333333,
+              "total": 77.93833333333333,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 72.00595238095238,
+              "text": 56.56250000000001,
+              "quality": 96.5,
+              "total": 71.36666666666667,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 70.04166666666667,
+              "details": 82.91666666666667,
+              "quality": 83.0,
+              "total": 73.9125,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 70.56666666666666,
+              "details": 80.62222222222223,
+              "quality": 95.6111111111111,
+              "total": 75.08222222222221,
+              "samples": 300
+            },
+            "overall": 74.57493055555555
+          }
+        },
+        {
+          "id": "seedream40",
+          "name": "Seedream 4.0",
+          "group": "proprietary",
+          "original": {
+            "idiom": {
+              "reasoning": 83.35,
+              "quality": 97.41666666666667,
+              "total": 84.75666666666667,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 97.03214285714286,
+              "text": 84.4375,
+              "quality": 92.83333333333333,
+              "total": 94.09333333333333,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 66.83333333333333,
+              "details": 83.41666666666667,
+              "quality": 95.25,
+              "total": 72.99166666666667,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 80.79431438127091,
+              "details": 90.34559643255295,
+              "quality": 97.26867335562987,
+              "total": 84.35200668896321,
+              "samples": 299
+            },
+            "overall": 84.04841833890748
+          },
+          "pipeline": {
+            "idiom": {
+              "reasoning": 86.08877721943048,
+              "quality": 97.98994974874373,
+              "total": 87.27889447236181,
+              "samples": 199
+            },
+            "textual": {
+              "reasoning": 89.55833333333334,
+              "text": 75.35416666666667,
+              "quality": 93.25,
+              "total": 87.08666666666667,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 83.95833333333333,
+              "details": 92.5,
+              "quality": 95.20833333333333,
+              "total": 86.79166666666667,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 85.85000000000001,
+              "details": 89.33888888888887,
+              "quality": 99.0,
+              "total": 87.86277777777778,
+              "samples": 300
+            },
+            "overall": 87.25500139586825
+          }
+        },
+        {
+          "id": "GPT",
+          "name": "GPT-Image-1",
+          "group": "proprietary",
+          "original": {
+            "idiom": {
+              "reasoning": 82.52525252525253,
+              "quality": 98.06397306397307,
+              "total": 84.07912457912458,
+              "samples": 198
+            },
+            "textual": {
+              "reasoning": 93.55,
+              "text": 95.6875,
+              "quality": 98.25,
+              "total": 94.44749999999999,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 82.6890034364261,
+              "details": 90.4639175257732,
+              "quality": 97.5085910652921,
+              "total": 85.72594501718213,
+              "samples": 194
+            },
+            "scientific": {
+              "reasoning": 83.7,
+              "details": 93.47222222222223,
+              "quality": 97.66666666666667,
+              "total": 87.05111111111111,
+              "samples": 300
+            },
+            "overall": 87.82592017685445
+          },
+          "pipeline": {
+            "idiom": {
+              "reasoning": 85.875,
+              "quality": 98.41666666666667,
+              "total": 87.12916666666666,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 90.11725293132329,
+              "text": 96.73366834170855,
+              "quality": 98.40871021775544,
+              "total": 92.26968174204356,
+              "samples": 199
+            },
+            "entity": {
+              "reasoning": 89.18803418803418,
+              "details": 94.05982905982906,
+              "quality": 95.12820512820512,
+              "total": 90.75641025641026,
+              "samples": 195
+            },
+            "scientific": {
+              "reasoning": 87.31666666666666,
+              "details": 91.36666666666667,
+              "quality": 99.0,
+              "total": 89.29499999999999,
+              "samples": 300
+            },
+            "overall": 89.86256466628012
+          }
+        },
+        {
+          "id": "nano_banana",
+          "name": "Nano-Banana",
+          "group": "proprietary",
+          "original": {
+            "idiom": {
+              "reasoning": 89.05,
+              "quality": 96.91666666666667,
+              "total": 89.83666666666666,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 95.76334051208423,
+              "text": 86.62060301507537,
+              "quality": 96.64991624790619,
+              "total": 94.02345058626466,
+              "samples": 199
+            },
+            "entity": {
+              "reasoning": 83.83333333333333,
+              "details": 94.95833333333333,
+              "quality": 96.41666666666667,
+              "total": 87.31666666666665,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 87.36666666666667,
+              "details": 94.44444444444444,
+              "quality": 98.5,
+              "total": 89.89555555555556,
+              "samples": 300
+            },
+            "overall": 90.26808486878839
+          },
+          "pipeline": {
+            "idiom": {
+              "reasoning": 86.58333333333333,
+              "quality": 97.33333333333333,
+              "total": 87.65833333333333,
+              "samples": 200
+            },
+            "textual": {
+              "reasoning": 92.99166666666666,
+              "text": 89.85416666666667,
+              "quality": 96.5,
+              "total": 92.715,
+              "samples": 200
+            },
+            "entity": {
+              "reasoning": 88.45833333333333,
+              "details": 92.20833333333333,
+              "quality": 98.04166666666667,
+              "total": 90.16666666666666,
+              "samples": 200
+            },
+            "scientific": {
+              "reasoning": 87.14999999999999,
+              "details": 90.61111111111111,
+              "quality": 99.44444444444443,
+              "total": 89.07166666666666,
+              "samples": 300
+            },
+            "overall": 89.90291666666666
+          }
+        }
+      ]
+    }
+  ]
+}
