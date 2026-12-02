@@ -28,7 +28,7 @@
     for (const target of ['evaluator-tabs','landscape-evaluators']) {
       $(target).innerHTML = data.evaluators.map(e=>`<button role="tab" id="${target}-${e.id}" aria-selected="${e.id===evaluator.id}" tabindex="${e.id===evaluator.id?0:-1}" aria-controls="${target==='evaluator-tabs'?'results-panel':'landscape-chart'}" data-id="${e.id}">${escape(e.label)}</button>`).join('');
       $(target).querySelectorAll('button').forEach(button=> {
-        button.addEventListener('click',()=>selectEvaluator(button.dataset.id));
+        button.addEventListener('click',()=>{selectEvaluator(button.dataset.id);$(target).querySelector('[aria-selected="true"]').focus({preventScroll:true});});
         button.addEventListener('keydown',event=>{
           if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
           event.preventDefault(); const current=data.evaluators.findIndex(e=>e.id===evaluator.id);
@@ -38,7 +38,16 @@
       });
     }
   }
-  function selectEvaluator(id) { evaluator=data.evaluators.find(e=>e.id===id);renderEvaluatorTabs();renderTables();populateModelSelect();renderChart(); }
+  function renderEvaluatorContext() {
+    const paper=evaluator.id==='gemini-2.5-pro';
+    $('data-status').textContent=evaluator.description||'Gemini 2.5 Pro · Revised manuscript results · 16 generation models';
+    $('original-source').textContent=paper?'Direct image generation · Paper Table 5':`Direct image generation · ${evaluator.sourceLabel}`;
+    $('pipeline-source').textContent=paper?'LLM-rewritten prompts · Paper Table 6':`LLM-rewritten prompts · ${evaluator.sourceLabel}`;
+    $('evaluator-source-note').textContent=evaluator.methodNote||'Component values reproduce Tables 5 and 6 of the revised manuscript (900 prompts, including 300 scientific prompts). The linked arXiv preprint and code repository may contain an earlier release.';
+    $('results-panel').setAttribute('aria-labelledby',`evaluator-tabs-${evaluator.id}`);
+    $('landscape-chart').dataset.evaluator=evaluator.id;
+  }
+  function selectEvaluator(id) { evaluator=data.evaluators.find(e=>e.id===id);renderEvaluatorTabs();renderEvaluatorContext();renderTables();populateModelSelect();renderChart(); }
   function renderTables() { renderTable('original');renderTable('pipeline'); }
   function renderTable(mode) {
     const cats=data.categories.filter(c=>tableCategory==='all'||c.id===tableCategory);
@@ -172,7 +181,7 @@
       renderMetadata();
       $('table-category').insertAdjacentHTML('beforeend',data.categories.map(c=>`<option value="${c.id}">${c.label}</option>`).join(''));
       $('chart-category').innerHTML='<option value="overall">Overall (four-category mean)</option>'+data.categories.map(c=>`<option value="${c.id}">${c.label}</option>`).join('');
-      $('chart-category').value=chartCategory;populateModelSelect();populateMetricSelect();renderEvaluatorTabs();renderTables();renderChart();$('data-status').textContent='';
+      $('chart-category').value=chartCategory;populateModelSelect();populateMetricSelect();renderEvaluatorTabs();renderEvaluatorContext();renderTables();renderChart();
       $('table-category').addEventListener('change',e=>{tableCategory=e.target.value;sort.original=sort.pipeline=null;renderTables();});
       $('table-group').addEventListener('change',e=>{tableGroup=e.target.value;renderTables();});
       $('model-search').addEventListener('input',e=>{search=e.target.value.trim().toLowerCase();renderTables();});
