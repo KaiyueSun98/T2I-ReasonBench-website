@@ -58,7 +58,7 @@ assert.deepEqual(vl.temperatureExceptions.filter(e=>e.seed!==undefined),[{model:
 const html=read('index.html');
 for(const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
   if(url.startsWith('#'))assert.ok(html.includes(`id="${url.slice(1)}"`),`Missing anchor ${url}`);
-  else if(!url.startsWith('https://'))assert.ok(fs.existsSync(path.join(root,url)),`Missing file ${url}`);
+  else if(!url.startsWith('https://'))assert.ok(fs.existsSync(path.join(root,url.split(/[?#]/)[0])),`Missing file ${url}`);
 }
 for(const file of ['index.html','styles.css','app.js','data/scores.json','data/scores.csv','data/models.json']){
   const content=read(file);

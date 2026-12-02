@@ -175,7 +175,7 @@
   }
   async function init() {
     try {
-      const responses=await Promise.all([fetch('data/scores.json'),fetch('data/models.json')]);
+      const responses=await Promise.all([fetch('data/scores.json',{cache:'no-cache'}),fetch('data/models.json',{cache:'no-cache'})]);
       if(responses.some(r=>!r.ok))throw new Error('Data unavailable');
       [data,metadata]=await Promise.all(responses.map(r=>r.json()));evaluator=data.evaluators[0];
       renderMetadata();
