@@ -40,7 +40,7 @@
   }
   function renderEvaluatorContext() {
     const paper=evaluator.id==='gemini-2.5-pro';
-    $('data-status').textContent=evaluator.description||'Gemini 2.5 Pro · Revised manuscript results · 16 generation models';
+    $('data-status').textContent=evaluator.description||'Gemini 2.5 Pro · 16 generation models';
     $('original-source').textContent=paper?'Direct image generation · Paper Table 5':`Direct image generation · ${evaluator.sourceLabel}`;
     $('pipeline-source').textContent=paper?'LLM-rewritten prompts · Paper Table 6':`LLM-rewritten prompts · ${evaluator.sourceLabel}`;
     $('evaluator-source-note').textContent=evaluator.methodNote||'Component values reproduce Tables 5 and 6 of the revised manuscript (900 prompts, including 300 scientific prompts). The linked arXiv preprint and code repository may contain an earlier release.';

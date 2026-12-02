@@ -12,3 +12,5 @@
 .evaluator-bar>span{flex-shrink:0}
 .evaluator-summary{font-size:14px;color:var(--muted);line-height:1.6;padding:12px 16px;background:var(--soft);border:1px solid var(--line);border-radius:6px}
 @media(max-width:600px){.evaluator-bar{flex-direction:column;align-items:flex-start}.evaluator-bar [role=tablist]{width:100%}[role=tab]{font-size:14px;line-height:1.4;padding:8px 11px;text-align:left}}
+
+.dataset-menu{position:relative}.dataset-menu summary{cursor:pointer;list-style:none;gap:9px}.dataset-menu summary::-webkit-details-marker{display:none}.dataset-menu[open] summary{background:#dce8f8}.dataset-links{position:absolute;top:calc(100% + 8px);right:0;z-index:25;min-width:220px;padding:7px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #26303c1a;text-align:left}.dataset-links a{display:block;padding:9px 14px;border-radius:7px;white-space:nowrap;font-size:15px}.dataset-links a:hover,.dataset-links a:focus-visible{background:#e9eff8;text-decoration:none}

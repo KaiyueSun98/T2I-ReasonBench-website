@@ -1151,9 +1151,9 @@
     {
       "id": "qwen3.5-35b-a3b",
       "label": "Qwen3.5-35B-A3B",
-      "description": "Qwen3.5-35B-A3B · Thinking disabled · 28,756 evaluated images",
+      "description": "Qwen3.5-35B-A3B · Thinking disabled",
       "sourceLabel": "Audited 16-model reevaluation",
-      "methodNote": "Audited reevaluation of the same 16 generation models and both prompt settings (28,756 images). Thinking is disabled and temperature is 0. The original image-description and prompt-specific question–criterion scoring workflow and category weights are retained.",
+      "methodNote": "Audited reevaluation of the same 16 generation models and both prompt settings. Thinking is disabled and temperature is 0. The original image-description and prompt-specific question–criterion scoring workflow and category weights are retained.",
       "protocol": {
         "thinking": false,
         "complete": true,
@@ -2213,9 +2213,9 @@
     {
       "id": "qwen3-vl-32b-thinking",
       "label": "Qwen3-VL-32B-Thinking",
-      "description": "Qwen3-VL-32B-Thinking · Thinking enabled · 28,756 evaluated images",
+      "description": "Qwen3-VL-32B-Thinking · Thinking enabled",
       "sourceLabel": "Audited 16-model reevaluation",
-      "methodNote": "Audited reevaluation of the same 16 generation models and both prompt settings (28,756 images), with Thinking enabled. Temperature is 0 for 28,744 images; 11 residual images use 0.6 and one uses 0.8. Original-prompt FLUX.1-schnell / Textual Image Design / 0195.png reuses a complete four-step evaluation at temperature 0.6 and seed 1234. Completed replies were also reused for pipeline Show-o / 0074.png at temperature 0. Output limits were increased for some retries; all included replies completed normally. Every image retains the image-description and prompt-specific scoring workflow, with unchanged category weights.",
+      "methodNote": "Audited reevaluation of the same 16 generation models and both prompt settings, with Thinking enabled. Temperature is 0 for 28,744 images; 11 residual images use 0.6 and one uses 0.8. Original-prompt FLUX.1-schnell / Textual Image Design / 0195.png reuses a complete four-step evaluation at temperature 0.6 and seed 1234. Completed replies were also reused for pipeline Show-o / 0074.png at temperature 0. Output limits were increased for some retries; all included replies completed normally. Every image retains the image-description and prompt-specific scoring workflow, with unchanged category weights.",
       "protocol": {
         "thinking": true,
         "complete": true,

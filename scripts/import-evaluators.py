@@ -47,7 +47,7 @@ def convert(summary_path, audit_path, template, categories, evaluator_id, label)
     if evaluator_id == 'qwen3.5-35b-a3b':
         assert summary['thinking'] is False and summary['temperature'] == 0
         protocol['temperatureCounts'] = {'0': 28756}
-        note = 'Audited reevaluation of the same 16 generation models and both prompt settings (28,756 images). Thinking is disabled and temperature is 0. The original image-description and prompt-specific question–criterion scoring workflow and category weights are retained.'
+        note = 'Audited reevaluation of the same 16 generation models and both prompt settings. Thinking is disabled and temperature is 0. The original image-description and prompt-specific question–criterion scoring workflow and category weights are retained.'
     else:
         assert summary['thinking'] is True
         assert summary['temperature_counts'] == {'0': 28744, '0.6': 11, '0.8': 1}
@@ -59,8 +59,8 @@ def convert(summary_path, audit_path, template, categories, evaluator_id, label)
             category=next(k for k,v in CATEGORIES.items() if v == r['task']['category']),
             imageId=r['task']['id'], temperature=r['temperature'],
             **({'seed': r['seed'], 'completePriorRepliesReused': True} if 'seed' in r else {})) for r in records]
-        note = 'Audited reevaluation of the same 16 generation models and both prompt settings (28,756 images), with Thinking enabled. Temperature is 0 for 28,744 images; 11 residual images use 0.6 and one uses 0.8. Original-prompt FLUX.1-schnell / Textual Image Design / 0195.png reuses a complete four-step evaluation at temperature 0.6 and seed 1234. Completed replies were also reused for pipeline Show-o / 0074.png at temperature 0. Output limits were increased for some retries; all included replies completed normally. Every image retains the image-description and prompt-specific scoring workflow, with unchanged category weights.'
-    return dict(id=evaluator_id, label=label, description=f'{label} · Thinking {"enabled" if summary["thinking"] else "disabled"} · 28,756 evaluated images',
+        note = 'Audited reevaluation of the same 16 generation models and both prompt settings, with Thinking enabled. Temperature is 0 for 28,744 images; 11 residual images use 0.6 and one uses 0.8. Original-prompt FLUX.1-schnell / Textual Image Design / 0195.png reuses a complete four-step evaluation at temperature 0.6 and seed 1234. Completed replies were also reused for pipeline Show-o / 0074.png at temperature 0. Output limits were increased for some retries; all included replies completed normally. Every image retains the image-description and prompt-specific scoring workflow, with unchanged category weights.'
+    return dict(id=evaluator_id, label=label, description=f'{label} · Thinking {"enabled" if summary["thinking"] else "disabled"}',
                 sourceLabel='Audited 16-model reevaluation', methodNote=note, protocol=protocol, models=models)
 
 def export_csv(data):
